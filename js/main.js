@@ -8,8 +8,6 @@ const pad = n => String(n).padStart(2,'0');
 
 /* ---- Config i DOM ---- */
 document.getElementById('price').textContent = CONFIG.price;
-const fm = document.getElementById('faq-mail');
-fm.href = 'mailto:' + CONFIG.email; fm.textContent = CONFIG.email;
 const fl = document.getElementById('foot-links');
 fl.innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` +
   (CONFIG.links.facebook ? `<a href="${esc(CONFIG.links.facebook)}" target="_blank" rel="noopener">Facebook</a>` : '') +
@@ -98,7 +96,6 @@ renderEvents();
       email: f.email.value.trim(),
       phone: f.phone.value.trim(),
       city:  f.city.value.trim(),
-      why:   f.why.value.trim(),
       consent: document.getElementById('f-ok').checked ? 'ja' : '',
       website: f.website.value            // skjult felt: skal alltid være tomt
     };
@@ -113,7 +110,7 @@ renderEvents();
     /* Reserveløsning uten regneark */
     if(!CONFIG.formUrl){
       const body = ['Hei!','','Jeg vil gjerne bli medlem.','','Navn: ' + data.name,'E-post: ' + data.email,
-        'Mobil: ' + (data.phone || '–'),'Bosted: ' + data.city,'Hvorfor Schalke: ' + (data.why || '–'),'','Glück auf!'].join('\n');
+        'Mobil: ' + (data.phone || '–'),'Bosted: ' + data.city,'','Glück auf!'].join('\n');
       sent.innerHTML = `<p><strong>E-postprogrammet ditt åpnes med søknaden ferdig utfylt.</strong> Trykk send der, så tar vi kontakt.</p>
         <p>Åpnet ingenting? Send navn, e-post og bosted til <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.</p>`;
       sent.classList.add('show');

@@ -10,9 +10,9 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | `index.html` | All annen tekst på siden |
 | `css/style.css` | Farger og utseende |
 | `js/main.js` | Nedtelling, skjema og animasjon. Du trenger ikke røre den |
-| `js/kamper.js` | Viser neste kamp, kampprogram, tabell og form. Du trenger ikke røre den |
-| `js/kampdata.js` | Tallene som vises under «Kampene». Oppdateres av roboten, ikke rediger selv |
-| `kampdata/` | Roboten som henter kampdata (se del 3) |
+| `js/kamper.js` | Viser det lille «neste kamp»-feltet. Du trenger ikke røre den |
+| `js/kampdata.js` | Kampene som «neste kamp» og formen bygger på. Oppdateres av roboten, ikke rediger selv |
+| `kampdata/` | Roboten som henter kampene (se del 3) |
 | `skjema/Code.gs` | Koden som lagrer innmeldinger i regnearket (brukes bare én gang, se del 2) |
 | `img/`, `favicon.ico` | Logo og ikoner |
 
@@ -41,11 +41,8 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | Overskrift på forsiden | `index.html` | `Glück auf` |
 | Teksten under overskriften | `index.html` | `Fanklubben for` |
 | De tre stegene under «Bli medlem» | `index.html` | `Send inn skjemaet` |
-| Tekst under «Om oss» | `index.html` | `Blått og hvitt` |
-| Ordlisten | `index.html` | `Knappen` |
-| Spørsmål og svar | `index.html` | `Må jeg bo i Oslo` |
 | Farger | `css/style.css` | `:root` (øverst) |
-| Tabell, kampprogram og form | Roboten, se del 3 | |
+| Neste kamp og form | Roboten, se del 3 | |
 
 ### Slik legger du til et treff
 
@@ -74,7 +71,7 @@ På GitHub: **Settings → Collaborators → Add people**. Skriv inn brukernavne
 
 ## 2. Innmeldingsskjema → regneark
 
-Når noen melder seg inn, havner navn, e-post, mobil, bosted og svaret på «Hvorfor Schalke?» som en ny rad i et Google-regneark. Tidspunkt og samtykke lagres også. Regnearket kan lastes ned som Excel-fil når du vil ha det.
+Når noen melder seg inn, havner navn, e-post, mobil og bosted som en ny rad i et Google-regneark. Tidspunkt og samtykke lagres også. Regnearket kan lastes ned som Excel-fil når du vil ha det.
 
 Dette gjør du **én gang**. Det tar cirka 10 minutter og koster ingenting.
 
@@ -96,17 +93,19 @@ Dette gjør du **én gang**. Det tar cirka 10 minutter og koster ingenting.
 
 **Kolonnen «Betalt?»** er tom. Fyll inn «Ja» etter hvert som kontingenten kommer inn.
 
+**Kolonne F («Hvorfor Schalke»)** brukes ikke lenger og blir alltid tom. Høyreklikk på bokstaven F i regnearket og velg **Skjul kolonne**. Ikke slett den, for da havner overskriftene feil.
+
 **Endrer du koden senere:** Trykk **Publiser → Administrer implementeringer**, trykk blyantikonet, velg **Ny versjon** og publiser. Adressen forblir den samme.
 
 **Hvis noe ikke virker:** Sjekk at «Hvem har tilgang» står på «Alle», og at adressen i `config.js` er kopiert helt (fra `https://` til `/exec`). Så lenge `formUrl` er tom, åpner skjemaet e-postprogrammet i stedet.
 
 ---
 
-## 3. Kampene: tabell, kampprogram og form
+## 3. Neste kamp
 
-Under «Kampene» på siden vises neste kamp med nedtelling, Schalkes form, kampprogram, Bundesliga-tabellen og en knapp som legger kampene i kalenderen. Alle tider vises i norsk tid, og sommer- og vintertid håndteres automatisk.
+Rett under toppen av siden vises et lite felt med neste kamp, nedtelling til avspark i norsk tid og Schalkes form i de fem siste kampene. Sommer- og vintertid håndteres automatisk. Feltet skjules av seg selv hvis det ikke finnes noen kommende kamp.
 
-Tallene ligger i `js/kampdata.js`. Fra start inneholder filen tabellen og kampprogrammet slik de var **6. november 2026**. Uten roboten under blir de ikke oppdatert, og tabellen blir fort gammel. Roboten henter nye tall hver tredje time og publiserer siden på nytt når noe har endret seg.
+Kampene ligger i `js/kampdata.js`. Filen inneholder kampprogrammet og resultatene slik de var **11. desember 2026**. Uten roboten blir formen gammel, og «neste kamp» stopper når filen går tom (23. januar 2027). Roboten henter nye data hver tredje time og publiserer siden på nytt når noe har endret seg.
 
 Dette gjør du **én gang**:
 
@@ -116,7 +115,7 @@ Dette gjør du **én gang**:
    `.github/workflows/oppdater-kampdata.yml`
    Åpne `kampdata/oppdater-kampdata.yml` i denne mappen, kopier hele innholdet og lim det inn. Trykk **Commit changes**. (Mapper som starter med punktum er skjult på Mac, og derfor lager du filen slik i stedet for å laste den opp.)
 4. **Kjør den første gangen.** Gå til fanen **Actions**, velg **Oppdater kampdata** i listen til venstre og trykk **Run workflow**. Spør GitHub om du vil slå på arbeidsflyter, svarer du ja.
-5. **Sjekk resultatet.** Etter cirka et minutt skal kjøringen ha grønn hake, og filen `js/kampdata.js` har fått en ny versjon («Oppdater kampdata»). Siden oppdateres av Vercel et minutt senere. Nederst under «Kampene» står det da «Kilde: football-data.org».
+5. **Sjekk resultatet.** Etter cirka et minutt skal kjøringen ha grønn hake, og filen `js/kampdata.js` har fått en ny versjon («Oppdater kampdata»). Du ser at den virker fordi filen nå inneholder `"source": "football-data.org"`. Siden oppdateres av Vercel et minutt senere.
 
 **Hvis kjøringen blir rød:** Åpne den og les feilmeldingen.
 - «Mangler FOOTBALL_DATA_TOKEN» betyr at nøkkelen ikke er lagt inn riktig (punkt 2).

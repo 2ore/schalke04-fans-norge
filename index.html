@@ -32,9 +32,6 @@
     </a>
     <nav class="nav-links" aria-label="Hovedmeny">
       <a href="#treff">Neste treff</a>
-      <a href="#kamper" id="nav-kamper" hidden>Kamper</a>
-      <a href="#om">Om oss</a>
-      <a href="#faq">Spørsmål</a>
       <a class="btn small" href="#medlem">Bli medlem</a>
     </nav>
   </div>
@@ -61,45 +58,17 @@
   </div>
 </section>
 
+<!-- ===== NESTE KAMP: lite felt (data i js/kampdata.js) ===== -->
+<section class="matches" id="kamper" aria-label="Neste kamp" hidden>
+  <div class="wrap"><div class="nextmatch" id="nextmatch"></div></div>
+</section>
+
 <!-- ===== NESTE TREFF (selve treffene ligger i js/config.js) ===== -->
 <section id="treff" aria-labelledby="treff-h">
   <div class="wrap">
     <h2 class="display" id="treff-h">Neste treff</h2>
     <p class="intro">Alle treff er åpne for de som heier på Schalke. Nye ansikter i blått og hvitt er alltid velkomne.</p>
     <div id="events" aria-live="polite"><noscript><p class="intro">Slå på JavaScript for å se neste treff, eller send oss en e-post.</p></noscript></div>
-  </div>
-</section>
-
-<!-- ===== KAMPENE: neste kamp, kampprogram, tabell og form (data ligger i js/kampdata.js) ===== -->
-<section class="matches" id="kamper" aria-labelledby="kamper-h" hidden>
-  <div class="wrap">
-    <h2 class="display" id="kamper-h">Kampene</h2>
-    <p class="intro">Alle tider er norsk tid.</p>
-    <div class="m-grid">
-      <div class="m-main">
-        <article class="nextmatch" id="nextmatch" aria-label="Neste kamp"></article>
-        <div class="fx">
-          <div class="fx-head">
-            <h3 class="sub">Kampprogram</h3>
-            <div class="seg" role="group" aria-label="Velg visning">
-              <button type="button" data-v="up" aria-pressed="true">Kommende</button>
-              <button type="button" data-v="res" aria-pressed="false">Resultater</button>
-            </div>
-          </div>
-          <ul class="fx-list" id="fx-list"></ul>
-          <div class="fx-foot">
-            <button type="button" class="linkbtn" id="fx-more" hidden></button>
-            <button type="button" class="linkbtn" id="fx-ics">Legg kampene i kalenderen</button>
-          </div>
-        </div>
-      </div>
-      <div class="m-side">
-        <h3 class="sub" id="tab-h">Tabell <span id="season"></span></h3>
-        <div class="tablewrap"><table class="m-table" id="m-table" aria-labelledby="tab-h"></table></div>
-        <p class="m-legend">K kamper · S seiere · U uavgjort · T tap · P poeng</p>
-      </div>
-    </div>
-    <p class="m-note" id="m-note"></p>
   </div>
 </section>
 
@@ -129,8 +98,6 @@
         <input type="tel" id="f-phone" name="phone" autocomplete="tel">
         <label for="f-city">Bosted</label>
         <input type="text" id="f-city" name="city" autocomplete="address-level2" required>
-        <label for="f-why">Hvorfor Schalke? <small>(valgfritt)</small></label>
-        <textarea id="f-why" name="why"></textarea>
         <div class="check">
           <input type="checkbox" id="f-ok" required>
           <label for="f-ok" style="margin:0;font-weight:400">Jeg godtar at fanklubben lagrer navn og kontaktinformasjon i medlemsregisteret.</label>
@@ -139,49 +106,6 @@
         <p class="error" id="err" role="alert" style="color:#B3261E;margin:.8rem 0 0;font-size:.95rem;display:none"></p>
       </form>
       <div class="sent" id="sent" role="status"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== OM OSS + ORDLISTE ===== -->
-<section id="om" aria-labelledby="om-h">
-  <div class="wrap about">
-    <div>
-      <h2 class="display" id="om-h">Blått og hvitt, fra Oslo</h2>
-      <p>Schalke 04 Fans Norge samler norske supportere av Gelsenkirchen-klubben. Vi ser kampene sammen, møtes til hyggelig lag og ønsker også å arrangere turer til Veltins-Arena i fremtiden.</p>
-      <dl class="acts">
-        <div><dt>Kampvisninger</dt><dd>Vi ser Schalke på storskjerm i Oslo.</dd></div>
-        <div><dt>Medlemskvelder</dt><dd>Quiz, pizza og prat om alt fra taktikk til gamle helter.</dd></div>
-        <div><dt>Turer til Gelsenkirchen</dt><dd>Fellesreiser til hjemmekamper for medlemmer som vil være med.</dd></div>
-      </dl>
-    </div>
-    <aside class="gloss" aria-labelledby="gloss-h">
-      <h3 class="sub" id="gloss-h">Ny i Schalke-verdenen?</h3>
-      <dl>
-        <dt>Glück auf</dt>
-        <dd>Gruvearbeidernes hilsen i Ruhr-området. Schalke er en gruveklubb, og fansen hilser slik.</dd>
-        <dt>Königsblau</dt>
-        <dd>Kongeblått. Klubbens farge, og navnet fansen bruker om den.</dd>
-        <dt>Die Knappen</dt>
-        <dd>Kallenavnet på laget. «Knappen» er et gammelt ord for gruvearbeidere.</dd>
-        <dt>Nordkurve</dt>
-        <dd>Nordtribunen i Veltins-Arena, der de mest ihuga supporterne står.</dd>
-        <dt>Eurofighter</dt>
-        <dd>Laget som vant UEFA-cupen i 1997.</dd>
-      </dl>
-    </aside>
-  </div>
-</section>
-
-<!-- ===== SPØRSMÅL OG SVAR ===== -->
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 class="display" id="faq-h">Spørsmål</h2>
-    <div class="list">
-      <details><summary>Må jeg bo i Oslo for å bli medlem?</summary><p>Nei. Treffene holdes i Oslo, men medlemmer fra hele Norge er velkomne.</p></details>
-      <details><summary>Må jeg kunne tysk?</summary><p>Nei. Litt «Glück auf» og et blått og hvitt skjerf tar deg langt.</p></details>
-      <details><summary>Hva får jeg som medlem?</summary><p>Invitasjon til kampvisninger og medlemskvelder, mulighet til å bli med på turer til Gelsenkirchen, og et fellesskap med andre norske Schalke-fans.</p></details>
-      <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a id="faq-mail" href="#"></a>, så svarer vi så snart vi kan.</p></details>
     </div>
   </div>
 </section>

@@ -1,193 +1,10 @@
 /* ====================================================================
-   KAMPDATA (tabell, kampprogram og form)
+   KAMPDATA (neste kamp og form)
    Denne filen oppdateres automatisk av roboten på GitHub.
    Ikke rediger den for hånd. Se README.md, del 3.
    ==================================================================== */
 window.KAMPDATA = {
- "updated": "2026-11-06T11:35:00Z",
- "season": "2026/27",
- "table": [
-  {
-   "pos": 1,
-   "team": "Bayern",
-   "p": 8,
-   "w": 5,
-   "d": 3,
-   "l": 0,
-   "pts": 18,
-   "me": false
-  },
-  {
-   "pos": 2,
-   "team": "Dortmund",
-   "p": 8,
-   "w": 5,
-   "d": 3,
-   "l": 0,
-   "pts": 18,
-   "me": false
-  },
-  {
-   "pos": 3,
-   "team": "Freiburg",
-   "p": 8,
-   "w": 5,
-   "d": 1,
-   "l": 2,
-   "pts": 16,
-   "me": false
-  },
-  {
-   "pos": 4,
-   "team": "Leipzig",
-   "p": 8,
-   "w": 5,
-   "d": 0,
-   "l": 3,
-   "pts": 15,
-   "me": false
-  },
-  {
-   "pos": 5,
-   "team": "Werder",
-   "p": 8,
-   "w": 4,
-   "d": 3,
-   "l": 1,
-   "pts": 15,
-   "me": false
-  },
-  {
-   "pos": 6,
-   "team": "Leverkusen",
-   "p": 8,
-   "w": 4,
-   "d": 1,
-   "l": 3,
-   "pts": 13,
-   "me": false
-  },
-  {
-   "pos": 7,
-   "team": "Elversberg",
-   "p": 8,
-   "w": 4,
-   "d": 1,
-   "l": 3,
-   "pts": 13,
-   "me": false
-  },
-  {
-   "pos": 8,
-   "team": "Frankfurt",
-   "p": 8,
-   "w": 3,
-   "d": 2,
-   "l": 3,
-   "pts": 11,
-   "me": false
-  },
-  {
-   "pos": 9,
-   "team": "Mainz",
-   "p": 8,
-   "w": 3,
-   "d": 1,
-   "l": 4,
-   "pts": 10,
-   "me": false
-  },
-  {
-   "pos": 10,
-   "team": "Augsburg",
-   "p": 8,
-   "w": 2,
-   "d": 3,
-   "l": 3,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 11,
-   "team": "Stuttgart",
-   "p": 8,
-   "w": 3,
-   "d": 0,
-   "l": 5,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 12,
-   "team": "Hoffenheim",
-   "p": 8,
-   "w": 3,
-   "d": 0,
-   "l": 5,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 13,
-   "team": "Köln",
-   "p": 8,
-   "w": 2,
-   "d": 3,
-   "l": 3,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 14,
-   "team": "Paderborn",
-   "p": 8,
-   "w": 2,
-   "d": 3,
-   "l": 3,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 15,
-   "team": "Hamburg",
-   "p": 8,
-   "w": 3,
-   "d": 0,
-   "l": 5,
-   "pts": 9,
-   "me": false
-  },
-  {
-   "pos": 16,
-   "team": "Union Berlin",
-   "p": 8,
-   "w": 1,
-   "d": 4,
-   "l": 3,
-   "pts": 7,
-   "me": false
-  },
-  {
-   "pos": 17,
-   "team": "Schalke 04",
-   "p": 8,
-   "w": 1,
-   "d": 3,
-   "l": 4,
-   "pts": 6,
-   "me": true
-  },
-  {
-   "pos": 18,
-   "team": "M'gladbach",
-   "p": 8,
-   "w": 1,
-   "d": 1,
-   "l": 6,
-   "pts": 4,
-   "me": false
-  }
- ],
+ "updated": "2026-12-11T08:50:00Z",
  "matches": [
   {
    "utc": "2026-08-30T15:30:00Z",
@@ -274,9 +91,9 @@ window.KAMPDATA = {
    "md": 9,
    "home": "Hoffenheim",
    "away": "Schalke 04",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 2,
+   "ag": 1,
+   "fin": true,
    "h": false
   },
   {
@@ -284,9 +101,9 @@ window.KAMPDATA = {
    "md": 10,
    "home": "Schalke 04",
    "away": "Stuttgart",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 0,
+   "ag": 0,
+   "fin": true,
    "h": true
   },
   {
@@ -294,9 +111,9 @@ window.KAMPDATA = {
    "md": 11,
    "home": "Paderborn",
    "away": "Schalke 04",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 8,
+   "ag": 1,
+   "fin": true,
    "h": false
   },
   {
@@ -304,9 +121,9 @@ window.KAMPDATA = {
    "md": 12,
    "home": "Schalke 04",
    "away": "Dortmund",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 0,
+   "ag": 1,
+   "fin": true,
    "h": true
   },
   {
