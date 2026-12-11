@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   const D = window.KAMPDATA;
-  const sec = document.getElementById('kamper'), box = document.getElementById('nextmatch');
-  if (!sec || !box || !D || !Array.isArray(D.matches)) return;   // ingen data: feltet forblir skjult
+  const box = document.getElementById('nextmatch');
+  if (!box || !D || !Array.isArray(D.matches)) return;   // ingen data: feltet forblir skjult
 
   const TZ = 'Europe/Oslo';
   const f = (d, o) => new Intl.DateTimeFormat('nb-NO', Object.assign({ timeZone: TZ }, o)).format(d);
@@ -38,7 +38,7 @@
   function refresh() {
     const now = Date.now();
     const n = M.find(m => !m.fin && m.t + GAME_MS > now);
-    sec.hidden = !n;                                    // ingen kommende kamp: skjul feltet
+    box.hidden = !n;                                    // ingen kommende kamp: skjul feltet
     if (!n) return;
     const d = new Date(n.t), live = n.t <= now;
     box.innerHTML = `<div class="nm-main">

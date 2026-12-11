@@ -25,22 +25,28 @@ const CONFIG = {
 };
 
 /* ---------------------------------------------------------------------
-   TREFF
-   Ett treff = ett blokk mellom { og }. Legg til et nytt treff ved å
-   kopiere en hel linje (fra { til },) og endre innholdet.
+   ARRANGEMENTER (vises i «Neste treff» på forsiden)
 
-   date:  "ÅÅÅÅ-MM-DDTTT:MM:00+02:00"
-          +02:00 brukes om sommeren (sist i mars til sist i oktober)
-          +01:00 brukes om vinteren.
-          Eksempel: 3. oktober 2026 kl. 15:00 -> "2026-10-03T15:00:00+02:00"
-   hours: hvor mange timer treffet varer (brukes i «Legg i kalenderen»)
-   title, place, desc: tittel, sted og kort beskrivelse
+   SLIK LAGER DU ET NYTT ARRANGEMENT
+   1. Kopier én hel linje under (fra { til },).
+   2. Lim den inn på en ny linje rett under en annen.
+   3. Endre innholdet mellom anførselstegnene.
 
-   Treff som er passert, skjules automatisk. Rekkefølgen har ingen betydning.
+   date:   "ÅÅÅÅ-MM-DDTTT:MM:00+01:00"  (år-måned-dag, T, time:minutt)
+           Bruk +02:00 om sommeren (sist i mars til sist i oktober)
+           og +01:00 om vinteren.
+           Eksempel: 21. april 2027 kl. 18:30 -> "2027-04-21T18:30:00+02:00"
+   hours:  hvor mange timer det varer (brukes i «Legg i kalenderen»)
+   title:  navnet på arrangementet
+   place:  sted
+   desc:   kort beskrivelse. Skriv "" hvis du ikke vil ha noen.
+
+   Det nærmeste arrangementet vises stort. De tre neste vises som liste ved siden av.
+   Arrangementer som er over, skjules av seg selv. Rekkefølgen har ingen betydning.
    --------------------------------------------------------------------- */
 
 const EVENTS = [
   { date: "2027-02-18T18:00:00+01:00", hours: 2, title: "Styremøte",            place: "Oslo (sted bekreftes)", desc: "Møte for fanklubbens styre." },
-  { date: "2027-03-24T17:00:00+01:00", hours: 3, title: "Kommende arrangement", place: "Oslo (sted bekreftes)", desc: "" },
-  { date: "2027-04-21T18:30:00+02:00", hours: 3, title: "Årsmøte",              place: "Oslo (sted bekreftes)", desc: "" }
+  { date: "2027-03-24T17:00:00+01:00", hours: 3, title: "Kommende arrangement", place: "Oslo (sted bekreftes)", desc: "Mer informasjon kommer." },
+  { date: "2027-04-21T18:30:00+02:00", hours: 3, title: "Årsmøte",              place: "Oslo (sted bekreftes)", desc: "Årsmøte for medlemmene." }
 ];

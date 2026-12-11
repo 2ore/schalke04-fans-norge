@@ -34,7 +34,7 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 
 | Du vil endre | Fil | Søk etter |
 |---|---|---|
-| Nytt treff, endre eller fjerne treff | `js/config.js` | `EVENTS` |
+| Nytt arrangement, endre eller fjerne | `js/config.js` | `EVENTS` |
 | E-postadresse | `js/config.js` | `email` |
 | Kontingent | `js/config.js` | `price` |
 | Facebook og Instagram | `js/config.js` | `links` |
@@ -44,18 +44,30 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | Farger | `css/style.css` | `:root` (øverst) |
 | Neste kamp og form | Roboten, se del 3 | |
 
-### Slik legger du til et treff
+### Slik lager du et arrangement
 
-Åpne `js/config.js`, kopier én hel linje i `EVENTS` (fra `{` til `},`) og lim den inn under. Endre innholdet:
+Arrangementene vises i «Neste treff» på forsiden. Det nærmeste vises stort, og de tre neste står som liste ved siden av.
+
+1. Gå til repositoryet på github.com og åpne `js/config.js`.
+2. Trykk blyantikonet (Edit).
+3. Finn `const EVENTS = [` (Ctrl+F hjelper). Kopier én hel linje, fra `{` til `},`, og lim den inn på en ny linje rett under.
+4. Endre innholdet:
 
 ```
 { date: "2027-05-08T18:00:00+02:00", hours: 3, title: "Kampvisning", place: "Oslo", desc: "Kort beskrivelse." },
 ```
 
-- Datoformatet er `år-måned-dagTtime:minutt:00`.
-- Bruk `+02:00` om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren.
-- `hours` er hvor mange timer treffet varer. Det brukes bare i «Legg i kalenderen».
-- Treff som er passert forsvinner av seg selv. Rekkefølgen har ingen betydning.
+| Felt | Hva du skriver |
+|---|---|
+| `date` | År-måned-dag, bokstaven `T`, time:minutt. Bruk `+02:00` på slutten om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren |
+| `hours` | Hvor mange timer det varer. Brukes i «Legg i kalenderen» |
+| `title` | Navnet på arrangementet |
+| `place` | Sted |
+| `desc` | Kort beskrivelse. Skriv `""` hvis du ikke vil ha noen |
+
+5. Trykk **Commit changes…** og deretter **Commit changes** en gang til. Etter cirka ett minutt er arrangementet på siden.
+
+Du **fjerner** et arrangement ved å slette hele linjen. Arrangementer som er over, forsvinner av seg selv. Rekkefølgen har ingen betydning, for siden sorterer selv etter dato. Ligger det ingen kommende arrangementer, står det «Ingen treff planlagt».
 
 ### Regler for å ikke ødelegge noe
 

@@ -13,7 +13,7 @@ fl.innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` 
   (CONFIG.links.facebook ? `<a href="${esc(CONFIG.links.facebook)}" target="_blank" rel="noopener">Facebook</a>` : '') +
   (CONFIG.links.instagram ? `<a href="${esc(CONFIG.links.instagram)}" target="_blank" rel="noopener">Instagram</a>` : '');
 
-/* ---- Events + nedtelling ---- */
+/* ---- Neste treff (lite felt) ---- */
 let timer = null;
 function calUrl(e){
   const s = new Date(e.date), en = new Date(s.getTime() + (e.hours||2)*3600e3);
@@ -24,57 +24,52 @@ function calUrl(e){
     + '&details=' + encodeURIComponent(e.desc || '')
     + '&location=' + encodeURIComponent(e.place || '');
 }
+const countHtml = diff => {
+  const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5), mi = Math.floor(diff%36e5/6e4);
+  return (d ? `<b>${d}</b> d ` : '') + (d || h ? `<b>${h}</b> t ` : '') + `<b>${mi}</b> min`;
+};
 function renderEvents(){
   clearInterval(timer);
   const root = document.getElementById('events');
-  const now = Date.now();
-  const up = EVENTS.map(e => Object.assign({}, e, {t:new Date(e.date)})).filter(e => e.t > now).sort((a,b) => a.t - b.t);
+  const now = Date.now(), dur = e => (e.hours||2)*3600e3;
+  const up = EVENTS.map(e => Object.assign({}, e, {t:new Date(e.date)}))
+    .filter(e => !isNaN(e.t) && e.t.getTime() + dur(e) > now)      // et treff vises til det er over
+    .sort((a,b) => a.t - b.t);
 
   if(!up.length){
-    root.innerHTML = `<div class="empty"><h3 class="sub">Ingen treff planlagt akkurat nå</h3><p>Meld deg inn, så får du beskjed først når neste treff er klart.</p><a class="btn on-paper" href="#medlem">Bli medlem</a></div>`;
+    root.innerHTML = `<article class="treff-card empty" aria-label="Neste treff"><div class="tc-body">
+      <div class="tc-top"><span class="tc-label">Neste treff</span></div>
+      <h3 class="tc-title">Ingen treff planlagt</h3>
+      <p class="tc-meta">Meld deg inn, så får du beskjed når neste treff er klart.</p></div></article>`;
     return;
   }
-  const [n, ...rest] = up;
-  const timeStr = fmt(n.t, {hour:'2-digit', minute:'2-digit', hour12:false});
+  const [n, ...rest] = up, later = rest.slice(0, 3), t = n.t.getTime(), live = t <= now;
+  const time = fmt(n.t, {hour:'2-digit', minute:'2-digit', hour12:false});
   root.innerHTML = `
-    <article class="ticket" aria-label="Neste treff">
-      <div class="stub">
-        <div class="wd">${esc(fmt(n.t,{weekday:'long'}))}</div>
-        <div class="dd">${esc(dayNum(n.t))}</div>
-        <div class="mm">${esc(fmt(n.t,{month:'long'}))}</div>
+    <article class="treff-card${later.length ? '' : ' no-later'}" aria-label="Neste treff">
+      <div class="tc-date" aria-hidden="true">
+        <span class="tc-wd">${esc(fmt(n.t,{weekday:'long'}))}</span>
+        <span class="tc-day">${esc(dayNum(n.t))}</span>
+        <span class="tc-mon">${esc(fmt(n.t,{month:'long'}))}</span>
       </div>
-      <div class="tmain">
-        <h3>${esc(n.title)}</h3>
-        <p class="meta">Kl. ${esc(timeStr)}</p>
-        <p class="meta"><span>${esc(n.place)}</span></p>
-        <p class="desc">${esc(n.desc||'')}</p>
-        <div class="count" aria-hidden="true">
-          <div><b id="c-d">0</b><span>dager</span></div>
-          <div><b id="c-h">00</b><span>timer</span></div>
-          <div><b id="c-m">00</b><span>min</span></div>
-          <div><b id="c-s">00</b><span>sek</span></div>
-        </div>
-        <div class="actions"><a class="btn on-paper small" href="${calUrl(n)}" target="_blank" rel="noopener">Legg i kalenderen</a></div>
+      <div class="tc-body">
+        <div class="tc-top"><span class="tc-label">Neste treff</span>${live ? '<span class="tc-live">Pågår nå</span>' : '<span class="tc-count" id="t-count" aria-hidden="true"></span>'}</div>
+        <h3 class="tc-title">${esc(n.title)}</h3>
+        <p class="tc-meta">kl. ${esc(time)}${n.place ? ' · ' + esc(n.place) : ''}<a class="tc-cal" href="${calUrl(n)}" target="_blank" rel="noopener">Legg i kalenderen</a></p>
+        ${n.desc ? `<p class="tc-desc">${esc(n.desc)}</p>` : ''}
       </div>
-    </article>
-    ${rest.length ? `<h3 class="sub">Flere treff</h3>
-    <ul class="later">${rest.map(e => `
-      <li>
-        <span class="when">${esc(dayNum(e.t))}. ${esc(fmt(e.t,{month:'short'}).replace('.',''))}</span>
-        <span class="what">${esc(e.title)}<span class="where">Kl. ${esc(fmt(e.t,{hour:'2-digit',minute:'2-digit',hour12:false}))} · ${esc(e.place)}</span></span>
-      </li>`).join('')}</ul>` : ''}`;
+      ${later.length ? `<ul class="tc-later" aria-label="Flere treff">${later.map(e => `
+        <li><span class="when">${esc(dayNum(e.t))}. ${esc(fmt(e.t,{month:'short'}).replace('.',''))}</span>
+        <span class="what"><b>${esc(e.title)}</b><span>kl. ${esc(fmt(e.t,{hour:'2-digit',minute:'2-digit',hour12:false}))}${e.place ? ' · ' + esc(e.place) : ''}</span></span></li>`).join('')}</ul>` : ''}
+    </article>`;
 
   const tick = () => {
-    const diff = n.t - Date.now();
-    if(diff <= 0){ renderEvents(); return; }
-    const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5), m = Math.floor(diff%36e5/6e4), s = Math.floor(diff%6e4/1e3);
-    document.getElementById('c-d').textContent = d;
-    document.getElementById('c-h').textContent = pad(h);
-    document.getElementById('c-m').textContent = pad(m);
-    document.getElementById('c-s').textContent = pad(s);
+    const nowT = Date.now();
+    if(nowT >= t + dur(n) || (live ? false : nowT >= t)) { renderEvents(); return; }   // bytter til «pågår» eller neste treff
+    const c = document.getElementById('t-count'); if(c) c.innerHTML = countHtml(t - nowT);
   };
   tick();
-  timer = setInterval(tick, 1000);
+  timer = setInterval(tick, 30000);
 }
 renderEvents();
 
