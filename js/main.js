@@ -14,13 +14,15 @@ fl.innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` 
   (CONFIG.links.instagram ? `<a href="${esc(CONFIG.links.instagram)}" target="_blank" rel="noopener">Instagram</a>` : '');
 
 /* ---- Neste treff (lite felt) ----
-   Et arrangement kan ha bare dato ("2027-02-18"). Da vises «Tid: TBA».
-   Er place tomt (""), vises «Sted: TBA». */
+   Dato kan skrives som "TBA" (vises som «TBA» uten nedtelling).
+   Bare dato ("2027-02-18") gir «Tid: TBA». Tomt sted ("") gir «Sted: TBA». */
 let timer = null;
 const osloDay = d => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Oslo'}).format(d);     // "2027-02-18"
 const dayMs = iso => { const [y, mo, d] = iso.split('-').map(Number); return Date.UTC(y, mo - 1, d); };
-const prep = e => { const dateOnly = !/T/.test(e.date);
-  return Object.assign({}, e, {dateOnly, t: new Date(dateOnly ? e.date + 'T12:00:00Z' : e.date)}); };
+const prep = e => {
+  const tba = !e.date || /^\s*tba\s*$/i.test(e.date), dateOnly = tba || !/T/.test(e.date);
+  return Object.assign({}, e, {tba, dateOnly, t: tba ? new Date(8.64e15) : new Date(dateOnly ? e.date + 'T12:00:00Z' : e.date)});   // ukjent dato sorteres sist
+};
 const dur = e => (e.hours || 2) * 3600e3;
 const timePart  = e => e.dateOnly ? 'Tid: TBA' : 'kl. ' + fmt(e.t, {hour:'2-digit', minute:'2-digit', hour12:false});
 const placePart = e => e.place ? esc(e.place) : 'Sted: TBA';
@@ -45,7 +47,7 @@ function renderEvents(){
   const root = document.getElementById('events');
   const now = Date.now(), today = osloDay(new Date(now));
   const up = EVENTS.map(prep).filter(e => !isNaN(e.t))
-    .filter(e => e.dateOnly ? e.date >= today : e.t.getTime() + dur(e) > now)      // et treff vises til det er over
+    .filter(e => e.tba || (e.dateOnly ? e.date >= today : e.t.getTime() + dur(e) > now))      // et treff vises til det er over
     .sort((a, b) => a.t - b.t);
 
   if(!up.length){
@@ -59,22 +61,24 @@ function renderEvents(){
   const live = !n.dateOnly && t <= now;
   root.innerHTML = `
     <article class="treff-card${later.length ? '' : ' no-later'}" aria-label="Neste treff">
-      <div class="tc-date" aria-hidden="true">
-        <span class="tc-wd">${esc(fmt(n.t,{weekday:'long'}))}</span>
+      <div class="tc-date" aria-hidden="true">${n.tba
+        ? '<span class="tc-wd">Dato</span><span class="tc-day">TBA</span><span class="tc-mon">&nbsp;</span>'
+        : `<span class="tc-wd">${esc(fmt(n.t,{weekday:'long'}))}</span>
         <span class="tc-day">${esc(dayNum(n.t))}</span>
-        <span class="tc-mon">${esc(fmt(n.t,{month:'long'}))}</span>
+        <span class="tc-mon">${esc(fmt(n.t,{month:'long'}))}</span>`}
       </div>
       <div class="tc-body">
-        <div class="tc-top"><span class="tc-label">Neste treff</span>${live ? '<span class="tc-live">Pågår nå</span>' : '<span class="tc-count" id="t-count" aria-hidden="true"></span>'}</div>
+        <div class="tc-top"><span class="tc-label">Neste treff</span>${n.tba ? '' : live ? '<span class="tc-live">Pågår nå</span>' : '<span class="tc-count" id="t-count" aria-hidden="true"></span>'}</div>
         <h3 class="tc-title">${esc(n.title)}</h3>
         <p class="tc-meta">${esc(timePart(n))} · ${placePart(n)}${n.dateOnly ? '' : `<a class="tc-cal" href="${calUrl(n)}" target="_blank" rel="noopener">Legg i kalenderen</a>`}</p>
         ${n.desc ? `<p class="tc-desc">${esc(n.desc)}</p>` : ''}
       </div>
       ${later.length ? `<ul class="tc-later" aria-label="Flere treff">${later.map(e => `
-        <li><span class="when">${esc(dayNum(e.t))}. ${esc(fmt(e.t,{month:'short'}).replace('.',''))}</span>
+        <li><span class="when">${e.tba ? 'TBA' : esc(dayNum(e.t)) + '. ' + esc(fmt(e.t,{month:'short'}).replace('.',''))}</span>
         <span class="what"><b>${esc(e.title)}</b><span>${esc(timePart(e))} · ${placePart(e)}</span></span></li>`).join('')}</ul>` : ''}
     </article>`;
 
+  if(n.tba) return;                                                                  // ukjent dato: ingenting å telle ned
   const tick = () => {
     const nowT = Date.now(), c = document.getElementById('t-count');
     if(n.dateOnly){

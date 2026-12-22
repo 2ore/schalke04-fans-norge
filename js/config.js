@@ -39,6 +39,7 @@ const CONFIG = {
               Eksempel: 21. april 2027 kl. 18:30 -> "2027-04-21T18:30:00+02:00"
            Vet du bare dagen:     "ÅÅÅÅ-MM-DD", for eksempel "2027-02-18".
               Da vises «Tid: TBA».
+           Vet du ikke datoen ennå: skriv "TBA". Da vises «TBA» i stedet for dato.
    place:  sted. Skriv "" hvis du ikke vet det ennå. Da vises «Sted: TBA».
    hours:  hvor mange timer det varer (valgfritt, brukes i «Legg i kalenderen»)
    title:  navnet på arrangementet
@@ -49,5 +50,5 @@ const CONFIG = {
    --------------------------------------------------------------------- */
 
 const EVENTS = [
-  { date: "2027-02-18", title: "Styremøte", place: "", desc: "Møte for fanklubbens styre." }
+  { date: "TBA", title: "Styremøte", place: "", desc: "Møte for fanklubbens styre." }
 ];

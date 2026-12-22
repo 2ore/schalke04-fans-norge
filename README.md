@@ -59,7 +59,7 @@ Arrangementene vises i «Neste treff» på forsiden. Det nærmeste vises stort, 
 
 | Felt | Hva du skriver |
 |---|---|
-| `date` | Vet du klokkeslettet: år-måned-dag, bokstaven `T`, time:minutt, for eksempel `"2027-04-21T18:30:00+02:00"`. Bruk `+02:00` på slutten om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren. Vet du bare dagen: skriv `"2027-02-18"`. Da vises «Tid: TBA» |
+| `date` | Vet du klokkeslettet: år-måned-dag, bokstaven `T`, time:minutt, for eksempel `"2027-04-21T18:30:00+02:00"`. Bruk `+02:00` på slutten om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren. Vet du bare dagen: skriv `"2027-02-18"`. Da vises «Tid: TBA». Vet du ikke datoen ennå: skriv `"TBA"`. Da vises «TBA» i stedet for dato, uten nedtelling |
 | `hours` | Hvor mange timer det varer (valgfritt). Brukes i «Legg i kalenderen» |
 | `title` | Navnet på arrangementet |
 | `place` | Sted. Skriv `""` hvis du ikke vet det ennå. Da vises «Sted: TBA» |
