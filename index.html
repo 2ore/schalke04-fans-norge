@@ -12,6 +12,14 @@
 <meta property="og:title" content="Schalke 04 Fans Norge">
 <meta property="og:description" content="Fanklubben for norske Schalke-supportere, basert i Oslo. Se neste treff og bli medlem.">
 <meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Schalke 04 Fans Norge">
+<meta property="og:url" content="https://schalke04fans.no/">
+<meta property="og:image" content="https://schalke04fans.no/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logoen til Schalke 04 Fans Norge og teksten «Glück auf, Norge.»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://schalke04fans.no/">
 <meta name="description" content="Schalke 04 Fans Norge er fanklubben for norske Schalke-supportere, basert i Oslo. Se neste treff og bli medlem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,40 +74,17 @@
   </div>
 </section>
 
-<!-- ===== BLI MEDLEM: tre steg + skjema ===== -->
+<!-- ===== BLI MEDLEM: kontingent + innmeldingsskjema (Google Skjema, lenken ligger i js/config.js) ===== -->
 <section class="member" id="medlem" aria-labelledby="medlem-h">
   <div class="wrap grid">
-    <div>
+    <div class="intro-col">
       <h2 class="display" id="medlem-h">Bli medlem</h2>
       <p class="lead">Du trenger ikke være ekspert på tysk fotball. Du trenger bare å heie på Schalke.</p>
-      <ol class="steps">
-        <li><div><strong>Send inn skjemaet</strong><span>Det tar to minutter.</span></div></li>
-        <li><div><strong>Betal kontingenten</strong><span>Du får betalingsinformasjon i svaret vi sender deg.</span></div></li>
-        <li><div><strong>Kom på neste treff</strong><span>Du får invitasjon til medlemsgruppen og hilser på de andre.</span></div></li>
-      </ol>
-      <p class="price">Kontingent: <strong id="price"></strong></p>
+      <p class="price"><span>Kontingent</span><strong id="price"></strong></p>
     </div>
-
-    <div class="formbox">
-      <h3>Meld deg inn</h3>
-      <form id="join" novalidate>
-        <div class="hp" aria-hidden="true"><label>La dette feltet stå tomt <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label for="f-name">Navn</label>
-        <input type="text" id="f-name" name="name" autocomplete="name" required>
-        <label for="f-mail">E-post</label>
-        <input type="email" id="f-mail" name="email" autocomplete="email" required>
-        <label for="f-phone">Mobil <small>(valgfritt)</small></label>
-        <input type="tel" id="f-phone" name="phone" autocomplete="tel">
-        <label for="f-city">Bosted</label>
-        <input type="text" id="f-city" name="city" autocomplete="address-level2" required>
-        <div class="check">
-          <input type="checkbox" id="f-ok" required>
-          <label for="f-ok" style="margin:0;font-weight:400">Jeg godtar at fanklubben lagrer navn og kontaktinformasjon i medlemsregisteret.</label>
-        </div>
-        <button class="btn" type="submit" id="send">Send medlemsforespørsel</button>
-        <p class="error" id="err" role="alert" style="color:#B3261E;margin:.8rem 0 0;font-size:.95rem;display:none"></p>
-      </form>
-      <div class="sent" id="sent" role="status"></div>
+    <div class="formframe">
+      <iframe id="signup" title="Innmeldingsskjema for Schalke 04 Fans Norge" loading="lazy" hidden></iframe>
+      <p class="form-alt" id="form-alt"><noscript>Slå på JavaScript for å se skjemaet.</noscript></p>
     </div>
   </div>
 </section>

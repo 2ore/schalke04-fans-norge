@@ -6,15 +6,14 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 
 | Fil | Hva det er |
 |---|---|
-| `js/config.js` | **E-post, kontingent, lenker, treff og skjemaadresse.** Den du oftest endrer |
+| `js/config.js` | **E-post, kontingent, lenker, arrangementer og skjemalenke.** Den du oftest endrer |
 | `index.html` | All annen tekst på siden |
 | `css/style.css` | Farger og utseende |
-| `js/main.js` | Nedtelling, skjema og animasjon. Du trenger ikke røre den |
+| `js/main.js` | Arrangementer, innebygd skjema og animasjon. Du trenger ikke røre den |
 | `js/kamper.js` | Viser det lille «neste kamp»-feltet. Du trenger ikke røre den |
 | `js/kampdata.js` | Kampene som «neste kamp» og formen bygger på. Oppdateres av roboten, ikke rediger selv |
 | `kampdata/` | Roboten som henter kampene (se del 3) |
-| `skjema/Code.gs` | Koden som lagrer innmeldinger i regnearket (brukes bare én gang, se del 2) |
-| `img/`, `favicon.ico` | Logo og ikoner |
+| `img/`, `favicon.ico` | Logo, ikoner og delebildet (`og-image.jpg`) |
 
 ---
 
@@ -40,7 +39,8 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | Facebook og Instagram | `js/config.js` | `links` |
 | Overskrift på forsiden | `index.html` | `Glück auf` |
 | Teksten under overskriften | `index.html` | `Fanklubben for` |
-| De tre stegene under «Bli medlem» | `index.html` | `Send inn skjemaet` |
+| Teksten under «Bli medlem» | `index.html` | `Du trenger ikke være ekspert` |
+| Lenken til innmeldingsskjemaet | `js/config.js` | `signupForm` |
 | Farger | `css/style.css` | `:root` (øverst) |
 | Neste kamp og form | Roboten, se del 3 | |
 
@@ -59,10 +59,10 @@ Arrangementene vises i «Neste treff» på forsiden. Det nærmeste vises stort, 
 
 | Felt | Hva du skriver |
 |---|---|
-| `date` | År-måned-dag, bokstaven `T`, time:minutt. Bruk `+02:00` på slutten om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren |
-| `hours` | Hvor mange timer det varer. Brukes i «Legg i kalenderen» |
+| `date` | Vet du klokkeslettet: år-måned-dag, bokstaven `T`, time:minutt, for eksempel `"2027-04-21T18:30:00+02:00"`. Bruk `+02:00` på slutten om sommeren (sist i mars til sist i oktober) og `+01:00` om vinteren. Vet du bare dagen: skriv `"2027-02-18"`. Da vises «Tid: TBA» |
+| `hours` | Hvor mange timer det varer (valgfritt). Brukes i «Legg i kalenderen» |
 | `title` | Navnet på arrangementet |
-| `place` | Sted |
+| `place` | Sted. Skriv `""` hvis du ikke vet det ennå. Da vises «Sted: TBA» |
 | `desc` | Kort beskrivelse. Skriv `""` hvis du ikke vil ha noen |
 
 5. Trykk **Commit changes…** og deretter **Commit changes** en gang til. Etter cirka ett minutt er arrangementet på siden.
@@ -81,35 +81,28 @@ På GitHub: **Settings → Collaborators → Add people**. Skriv inn brukernavne
 
 ---
 
-## 2. Innmeldingsskjema → regneark
+## 2. Innmeldingsskjema (Google Skjema)
 
-Når noen melder seg inn, havner navn, e-post, mobil og bosted som en ny rad i et Google-regneark. Tidspunkt og samtykke lagres også. Regnearket kan lastes ned som Excel-fil når du vil ha det.
+Innmeldingsskjemaet er et Google Skjema som er bygget inn på siden. Du endrer spørsmål og ser svar i Google Skjemaer, ikke på nettsiden.
 
-Dette gjør du **én gang**. Det tar cirka 10 minutter og koster ingenting.
+**Se svarene:** Åpne skjemaet på [forms.google.com](https://forms.google.com) og trykk fanen **Svar** (Responses).
+- **Regneark/Excel:** Trykk **Koble til regneark** (Link to Sheets). Da lagres hver innmelding som en ny rad. Last ned som Excel med **Fil → Last ned → Microsoft Excel (.xlsx)**.
+- **E-postvarsel:** Trykk de tre prikkene ved siden av regnearkknappen og velg **Få e-postvarsler for nye svar**.
 
-1. **Lag regnearket.** Gå til [sheets.google.com](https://sheets.google.com) og logg inn. Bruk helst en Google-konto som fanklubben eier, ikke en privat (se del 3). Lag et nytt, tomt regneark og kall det «Medlemmer – Schalke 04 Fans Norge».
-2. **Åpne kodeeditoren.** Velg **Utvidelser → Apps Script** i menyen.
-3. **Lim inn koden.** Slett alt som står der. Åpne `skjema/Code.gs` fra denne mappen, kopier hele innholdet og lim det inn. Trykk **Lagre** (diskettikonet).
-4. **(Valgfritt) e-postvarsel.** Vil du ha en e-post hver gang noen melder seg inn, skriver du e-postadressen din mellom anførselstegnene på linjen `VARSLE_EPOST`. Lagre på nytt.
-5. **Publiser.** Trykk **Publiser** (Deploy) øverst til høyre og velg **Ny implementering** (New deployment). Trykk på tannhjulet ved «Velg type» og velg **Nettapp** (Web app). Fyll inn:
-   - **Kjør som / Execute as:** Meg (Me)
-   - **Hvem har tilgang / Who has access:** Alle (Anyone)
+**Endre spørsmål:** Gjør det i Google Skjemaer. Endringen vises på nettsiden med en gang. Legger du til mange spørsmål, kan du måtte øke `signupFormHeight` i `js/config.js` (Ser du rullefelt inni skjemaet, øker du tallet. Er det mye tom plass under skjemaet, senker du det).
 
-   Trykk **Publiser**.
-6. **Gi tilgang.** Google ber om tillatelse. Velg kontoen din. Du får en advarsel om at appen ikke er verifisert. Det er normalt, siden du har laget koden selv. Trykk **Avansert** (Advanced), deretter **Gå til … (utrygt)**, og trykk **Tillat**.
-7. **Kopier adressen.** Du får en «Nettapp-URL» som slutter på `/exec`. Kopier den.
-8. **Legg den inn på nettsiden.** Åpne `js/config.js` på GitHub (se del 1) og lim adressen mellom anførselstegnene på linjen `formUrl: ""`. Lagre med **Commit changes**.
-9. **Test.** Åpne adressen fra punkt 7 i nettleseren. Du skal se «OK». Send så en testinnmelding fra nettsiden. Etter få sekunder dukker en ny rad opp i arket «Medlemmer». Slett testraden etterpå.
+**Innstillinger som må stå riktig**, under **Innstillinger** (tannhjulet) i Google Skjemaer:
+- **Svar → Begrens til ett svar:** Slå av. Ellers må alle logge inn med Google, og skjemaet virker ikke på siden.
+- **Svar → Begrens til brukere i organisasjonen:** Slå av.
+- Skjemaet må være åpent for svar (kontroller at det står «Godtar svar» under fanen **Svar**).
 
-**Laste ned som Excel:** Åpne regnearket og velg **Fil → Last ned → Microsoft Excel (.xlsx)**.
+**Tips:**
+- **Bekreftelsesmelding:** Under **Innstillinger → Presentasjon → Bekreftelsesmelding** kan du skrive hva som skjer etter innsending, for eksempel «Takk! Kontingenten er 200 kr. Betal til Vipps/kontonummer …».
+- **Samtykke:** Skjemaet ber om navn, e-post, telefon og adresse. Legg gjerne til et obligatorisk avkrysningsspørsmål, for eksempel «Jeg godtar at fanklubben lagrer opplysningene mine i medlemsregisteret».
 
-**Kolonnen «Betalt?»** er tom. Fyll inn «Ja» etter hvert som kontingenten kommer inn.
+**Bytte skjema:** Trykk **Send** i Google Skjemaer, velg lenkefanen og kopier adressen. Lim den inn på linjen `signupForm` i `js/config.js`.
 
-**Kolonne F («Hvorfor Schalke»)** brukes ikke lenger og blir alltid tom. Høyreklikk på bokstaven F i regnearket og velg **Skjul kolonne**. Ikke slett den, for da havner overskriftene feil.
-
-**Endrer du koden senere:** Trykk **Publiser → Administrer implementeringer**, trykk blyantikonet, velg **Ny versjon** og publiser. Adressen forblir den samme.
-
-**Hvis noe ikke virker:** Sjekk at «Hvem har tilgang» står på «Alle», og at adressen i `config.js` er kopiert helt (fra `https://` til `/exec`). Så lenge `formUrl` er tom, åpner skjemaet e-postprogrammet i stedet.
+Det gamle regnearket med skriptet fra Google Apps Script brukes ikke lenger. Du kan slette det eller la det ligge.
 
 ---
 
@@ -139,10 +132,20 @@ Dette gjør du **én gang**:
 
 ---
 
-## 4. Dette trenger du
+## 4. Domene og delebilde
 
-- **En Google-konto for fanklubben.** Regnearket eies av kontoen som lager det. Bruker du en felles konto (for eksempel `schalke04fansnorge@gmail.com`), forsvinner ikke medlemslisten om en person slutter i styret.
-- **En ekte e-postadresse for fanklubben.** Adressen `medlem@schalke04fans.no` på siden er et eksempel som jeg har funnet på. Domenet er trolig ikke ditt, så bytt den i `js/config.js` før noen faktisk bruker den. Den felles Google-kontoen kan også brukes som kontaktadresse.
-- **Betalingsinformasjon.** Skjemaet sender ikke noe automatisk svar til nye medlemmer. Den som følger opp medlemmene, svarer på e-post med kontonummer eller Vipps-nummer for kontingenten på 200 kr.
+Siden ligger på **schalke04fans.no**. Når noen deler lenken på Facebook, vises bildet `img/og-image.jpg` (logoen og «Glück auf, Norge.»).
 
-**Personvern:** Medlemslisten inneholder personopplysninger. Del regnearket bare med de i styret som trenger det (**Del**-knappen i regnearket). Ikke gjør det til «alle med lenken». Slett opplysninger hvis noen ber om det.
+- **Domenet** kobles til på vercel.com: åpne prosjektet, velg **Settings → Domains** og legg til `schalke04fans.no` (og gjerne `www.schalke04fans.no`). Vercel viser nøyaktig hva du skal legge inn hos den du kjøpte domenet av. Det kan ta fra noen minutter til noen timer før det virker.
+- **Delebildet ser gammelt ut på Facebook?** Facebook husker gamle forhåndsvisninger. Gå til [developers.facebook.com/tools/debug](https://developers.facebook.com/tools/debug/), lim inn `https://schalke04fans.no/` og trykk **Scrape Again**.
+- **Skal du bytte domene eller bilde:** Adressene står i `index.html`, øverst i filen (`og:url`, `og:image` og `canonical`), og i `sitemap.xml` og `robots.txt`. Bildet skal være 1200 × 630 piksler.
+
+---
+
+## 5. Dette trenger du
+
+- **En Google-konto for fanklubben.** Skjemaet og svarene eies av kontoen som har laget dem. Bruker du en felles konto (for eksempel `schalke04fansnorge@gmail.com`), forsvinner ikke medlemslisten om en person slutter i styret.
+- **En ekte e-postadresse for fanklubben.** Adressen `medlem@schalke04fans.no` nederst på siden virker bare hvis du har satt opp e-post for domenet (for eksempel videresending til en Gmail-adresse, som de fleste domeneselgere tilbyr). Har du ikke det ennå, bytter du adressen i `js/config.js`.
+- **Betalingsinformasjon.** Skriv kontonummer eller Vipps-nummer i bekreftelsesmeldingen i Google Skjemaer (se del 2).
+
+**Personvern:** Medlemslisten inneholder personopplysninger. Del svarene bare med de i styret som trenger det. Ikke gjør regnearket tilgjengelig for «alle med lenken». Slett opplysninger hvis noen ber om det.

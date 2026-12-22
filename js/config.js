@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  // E-postadressen som medlemsforespørsler sendes til
+  // Kontaktadressen som vises nederst på siden
   email: "medlem@schalke04fans.no",   // TODO: bytt til fanklubbens e-postadresse
 
   // Kontingenten som vises under «Bli medlem»
@@ -18,10 +18,11 @@ const CONFIG = {
     instagram: "https://www.instagram.com/fc_schalke_04_norge/"
   },
 
-  // Adressen til Google-skjemaet som lagrer innmeldinger i regnearket.
-  // Se README.md, avsnittet «Innmeldingsskjema → regneark».
-  // Mens feltet er tomt, åpner skjemaet i stedet e-postprogrammet.
-  formUrl: "https://script.google.com/macros/s/AKfycbybTRhnW-rxuKou8RTZt87tlVQRwrRlP3TBBW3Ux2QWxvGZDh4qlRhYw9xrGdFitEAosg/exec"
+  // Innmeldingsskjemaet: lenken til Google Skjemaet (se README, del 2).
+  signupForm: "https://docs.google.com/forms/d/e/1FAIpQLSeQkkxdHbZJKmQCHKwbL5ZkhddCkviCt2TmLkK-n7FK524k9Q/viewform",
+
+  // Høyden på skjemaet i piksler. Ser du rullefelt inni skjemaet, øker du tallet.
+  signupFormHeight: 1100
 };
 
 /* ---------------------------------------------------------------------
@@ -32,13 +33,15 @@ const CONFIG = {
    2. Lim den inn på en ny linje rett under en annen.
    3. Endre innholdet mellom anførselstegnene.
 
-   date:   "ÅÅÅÅ-MM-DDTTT:MM:00+01:00"  (år-måned-dag, T, time:minutt)
-           Bruk +02:00 om sommeren (sist i mars til sist i oktober)
-           og +01:00 om vinteren.
-           Eksempel: 21. april 2027 kl. 18:30 -> "2027-04-21T18:30:00+02:00"
-   hours:  hvor mange timer det varer (brukes i «Legg i kalenderen»)
+   date:   Vet du klokkeslettet:  "ÅÅÅÅ-MM-DDTTT:MM:00+01:00"
+              Bruk +02:00 om sommeren (sist i mars til sist i oktober)
+              og +01:00 om vinteren.
+              Eksempel: 21. april 2027 kl. 18:30 -> "2027-04-21T18:30:00+02:00"
+           Vet du bare dagen:     "ÅÅÅÅ-MM-DD", for eksempel "2027-02-18".
+              Da vises «Tid: TBA».
+   place:  sted. Skriv "" hvis du ikke vet det ennå. Da vises «Sted: TBA».
+   hours:  hvor mange timer det varer (valgfritt, brukes i «Legg i kalenderen»)
    title:  navnet på arrangementet
-   place:  sted
    desc:   kort beskrivelse. Skriv "" hvis du ikke vil ha noen.
 
    Det nærmeste arrangementet vises stort. De tre neste vises som liste ved siden av.
@@ -46,7 +49,5 @@ const CONFIG = {
    --------------------------------------------------------------------- */
 
 const EVENTS = [
-  { date: "2027-02-18T18:00:00+01:00", hours: 2, title: "Styremøte",            place: "Oslo (sted bekreftes)", desc: "Møte for fanklubbens styre." },
-  { date: "2027-03-24T17:00:00+01:00", hours: 3, title: "Kommende arrangement", place: "Oslo (sted bekreftes)", desc: "Mer informasjon kommer." },
-  { date: "2027-04-21T18:30:00+02:00", hours: 3, title: "Årsmøte",              place: "Oslo (sted bekreftes)", desc: "Årsmøte for medlemmene." }
+  { date: "2027-02-18", title: "Styremøte", place: "", desc: "Møte for fanklubbens styre." }
 ];

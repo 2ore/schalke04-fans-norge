@@ -13,14 +13,24 @@ fl.innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` 
   (CONFIG.links.facebook ? `<a href="${esc(CONFIG.links.facebook)}" target="_blank" rel="noopener">Facebook</a>` : '') +
   (CONFIG.links.instagram ? `<a href="${esc(CONFIG.links.instagram)}" target="_blank" rel="noopener">Instagram</a>` : '');
 
-/* ---- Neste treff (lite felt) ---- */
+/* ---- Neste treff (lite felt) ----
+   Et arrangement kan ha bare dato ("2027-02-18"). Da vises «Tid: TBA».
+   Er place tomt (""), vises «Sted: TBA». */
 let timer = null;
+const osloDay = d => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Oslo'}).format(d);     // "2027-02-18"
+const dayMs = iso => { const [y, mo, d] = iso.split('-').map(Number); return Date.UTC(y, mo - 1, d); };
+const prep = e => { const dateOnly = !/T/.test(e.date);
+  return Object.assign({}, e, {dateOnly, t: new Date(dateOnly ? e.date + 'T12:00:00Z' : e.date)}); };
+const dur = e => (e.hours || 2) * 3600e3;
+const timePart  = e => e.dateOnly ? 'Tid: TBA' : 'kl. ' + fmt(e.t, {hour:'2-digit', minute:'2-digit', hour12:false});
+const placePart = e => e.place ? esc(e.place) : 'Sted: TBA';
+
 function calUrl(e){
-  const s = new Date(e.date), en = new Date(s.getTime() + (e.hours||2)*3600e3);
   const f = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const dates = f(e.t) + '/' + f(new Date(e.t.getTime() + dur(e)));
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent(e.title + ' – Schalke 04 Fans Norge')
-    + '&dates=' + f(s) + '/' + f(en)
+    + '&dates=' + dates
     + '&details=' + encodeURIComponent(e.desc || '')
     + '&location=' + encodeURIComponent(e.place || '');
 }
@@ -28,13 +38,15 @@ const countHtml = diff => {
   const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5), mi = Math.floor(diff%36e5/6e4);
   return (d ? `<b>${d}</b> d ` : '') + (d || h ? `<b>${h}</b> t ` : '') + `<b>${mi}</b> min`;
 };
+const daysHtml = n => n <= 0 ? '<b>I dag</b>' : n === 1 ? '<b>I morgen</b>' : `<b>${n}</b> dager`;
+
 function renderEvents(){
   clearInterval(timer);
   const root = document.getElementById('events');
-  const now = Date.now(), dur = e => (e.hours||2)*3600e3;
-  const up = EVENTS.map(e => Object.assign({}, e, {t:new Date(e.date)}))
-    .filter(e => !isNaN(e.t) && e.t.getTime() + dur(e) > now)      // et treff vises til det er over
-    .sort((a,b) => a.t - b.t);
+  const now = Date.now(), today = osloDay(new Date(now));
+  const up = EVENTS.map(prep).filter(e => !isNaN(e.t))
+    .filter(e => e.dateOnly ? e.date >= today : e.t.getTime() + dur(e) > now)      // et treff vises til det er over
+    .sort((a, b) => a.t - b.t);
 
   if(!up.length){
     root.innerHTML = `<article class="treff-card empty" aria-label="Neste treff"><div class="tc-body">
@@ -43,8 +55,8 @@ function renderEvents(){
       <p class="tc-meta">Meld deg inn, så får du beskjed når neste treff er klart.</p></div></article>`;
     return;
   }
-  const [n, ...rest] = up, later = rest.slice(0, 3), t = n.t.getTime(), live = t <= now;
-  const time = fmt(n.t, {hour:'2-digit', minute:'2-digit', hour12:false});
+  const [n, ...rest] = up, later = rest.slice(0, 3), t = n.t.getTime();
+  const live = !n.dateOnly && t <= now;
   root.innerHTML = `
     <article class="treff-card${later.length ? '' : ' no-later'}" aria-label="Neste treff">
       <div class="tc-date" aria-hidden="true">
@@ -55,82 +67,43 @@ function renderEvents(){
       <div class="tc-body">
         <div class="tc-top"><span class="tc-label">Neste treff</span>${live ? '<span class="tc-live">Pågår nå</span>' : '<span class="tc-count" id="t-count" aria-hidden="true"></span>'}</div>
         <h3 class="tc-title">${esc(n.title)}</h3>
-        <p class="tc-meta">kl. ${esc(time)}${n.place ? ' · ' + esc(n.place) : ''}<a class="tc-cal" href="${calUrl(n)}" target="_blank" rel="noopener">Legg i kalenderen</a></p>
+        <p class="tc-meta">${esc(timePart(n))} · ${placePart(n)}${n.dateOnly ? '' : `<a class="tc-cal" href="${calUrl(n)}" target="_blank" rel="noopener">Legg i kalenderen</a>`}</p>
         ${n.desc ? `<p class="tc-desc">${esc(n.desc)}</p>` : ''}
       </div>
       ${later.length ? `<ul class="tc-later" aria-label="Flere treff">${later.map(e => `
         <li><span class="when">${esc(dayNum(e.t))}. ${esc(fmt(e.t,{month:'short'}).replace('.',''))}</span>
-        <span class="what"><b>${esc(e.title)}</b><span>kl. ${esc(fmt(e.t,{hour:'2-digit',minute:'2-digit',hour12:false}))}${e.place ? ' · ' + esc(e.place) : ''}</span></span></li>`).join('')}</ul>` : ''}
+        <span class="what"><b>${esc(e.title)}</b><span>${esc(timePart(e))} · ${placePart(e)}</span></span></li>`).join('')}</ul>` : ''}
     </article>`;
 
   const tick = () => {
-    const nowT = Date.now();
-    if(nowT >= t + dur(n) || (live ? false : nowT >= t)) { renderEvents(); return; }   // bytter til «pågår» eller neste treff
-    const c = document.getElementById('t-count'); if(c) c.innerHTML = countHtml(t - nowT);
+    const nowT = Date.now(), c = document.getElementById('t-count');
+    if(n.dateOnly){
+      const days = Math.round((dayMs(n.date) - dayMs(osloDay(new Date(nowT)))) / 864e5);
+      if(days < 0){ renderEvents(); return; }
+      if(c) c.innerHTML = daysHtml(days);
+      return;
+    }
+    if(nowT >= t + dur(n) || (!live && nowT >= t)){ renderEvents(); return; }       // bytter til «pågår» eller neste treff
+    if(c) c.innerHTML = countHtml(t - nowT);
   };
   tick();
   timer = setInterval(tick, 30000);
 }
 renderEvents();
 
-/* ---- Medlemsskjema ----
-   Sender innmeldingen til Google-regnearket (CONFIG.formUrl).
-   Er formUrl tom, åpnes e-postprogrammet i stedet (reserveløsning). */
+/* ---- Innmeldingsskjema (Google Skjema) ---- */
 (function(){
-  const form = document.getElementById('join'), err = document.getElementById('err'),
-        sent = document.getElementById('sent'), btn = document.getElementById('send');
-
-  const showError = html => { err.innerHTML = html; err.style.display = 'block'; };
-  const mailFallback = `Noe gikk galt. Prøv igjen, eller send navn, e-post og bosted til <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
-
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const f = form;
-    const data = {
-      name:  f.name.value.trim(),
-      email: f.email.value.trim(),
-      phone: f.phone.value.trim(),
-      city:  f.city.value.trim(),
-      consent: document.getElementById('f-ok').checked ? 'ja' : '',
-      website: f.website.value            // skjult felt: skal alltid være tomt
-    };
-    const problems = [];
-    if(!data.name) problems.push('navn');
-    if(!/^\S+@\S+\.\S+$/.test(data.email)) problems.push('en gyldig e-postadresse');
-    if(!data.city) problems.push('bosted');
-    if(!data.consent) problems.push('samtykke til at vi lagrer opplysningene');
-    if(problems.length){ showError('Du mangler: ' + esc(problems.join(', ')) + '.'); return; }
-    err.style.display = 'none';
-
-    /* Reserveløsning uten regneark */
-    if(!CONFIG.formUrl){
-      const body = ['Hei!','','Jeg vil gjerne bli medlem.','','Navn: ' + data.name,'E-post: ' + data.email,
-        'Mobil: ' + (data.phone || '–'),'Bosted: ' + data.city,'','Glück auf!'].join('\n');
-      sent.innerHTML = `<p><strong>E-postprogrammet ditt åpnes med søknaden ferdig utfylt.</strong> Trykk send der, så tar vi kontakt.</p>
-        <p>Åpnet ingenting? Send navn, e-post og bosted til <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.</p>`;
-      sent.classList.add('show');
-      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Medlemskap i Schalke 04 Fans Norge') + '&body=' + encodeURIComponent(body);
-      return;
-    }
-
-    /* Send til regnearket */
-    btn.disabled = true; btn.textContent = 'Sender …';
-    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 20000);
-    try{
-      await fetch(CONFIG.formUrl, { method:'POST', mode:'no-cors', body:new URLSearchParams(data), signal:ctrl.signal });
-      clearTimeout(timer);
-      const first = data.name.split(/\s+/)[0];
-      sent.innerHTML = '<h4></h4><p>Innmeldingen din er mottatt. Vi tar kontakt på e-post med betalingsinformasjon og info om neste treff.</p>';
-      sent.querySelector('h4').textContent = 'Takk, ' + first + '!';
-      sent.classList.add('show');
-      form.style.display = 'none';
-      sent.setAttribute('tabindex','-1'); sent.focus();
-    }catch(e){
-      clearTimeout(timer);
-      showError(mailFallback);
-      btn.disabled = false; btn.textContent = 'Send medlemsforespørsel';
-    }
-  });
+  const fr = document.getElementById('signup'), alt = document.getElementById('form-alt');
+  try{
+    if(!CONFIG.signupForm) throw new Error('mangler');
+    const open = new URL(CONFIG.signupForm);                          // lenken som åpner skjemaet i eget vindu
+    const embed = new URL(open.href); embed.searchParams.set('embedded', 'true');
+    fr.style.setProperty('--fh', (CONFIG.signupFormHeight || 1100) + 'px');
+    fr.src = embed.href; fr.hidden = false;
+    alt.innerHTML = `Fungerer ikke skjemaet? <a href="${esc(open.href)}" target="_blank" rel="noopener">Åpne det i eget vindu</a>.`;
+  }catch(e){
+    alt.innerHTML = `Innmeldingsskjemaet er ikke klart ennå. Send en e-post til <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
+  }
 })();
 
 /* ---- Grubelykta i hero ---- */
