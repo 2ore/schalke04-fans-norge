@@ -95,6 +95,20 @@ function renderEvents(){
 }
 renderEvents();
 
+/* ---- Kontonummer for kontingent ---- */
+(function(){
+  const pay = document.getElementById('pay');
+  if(!CONFIG.account) return;
+  pay.innerHTML = `Betales til kontonummer <strong>${esc(CONFIG.account)}</strong><button type="button" class="copy" id="copy">Kopier</button><small>Merk innbetalingen med navnet ditt.</small>`;
+  pay.hidden = false;
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText(String(CONFIG.account)); }
+    catch(e){ const r = document.createRange(); r.selectNodeContents(pay.querySelector('strong')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    btn.textContent = 'Kopiert'; setTimeout(() => btn.textContent = 'Kopier', 2000);
+  });
+})();
+
 /* ---- Innmeldingsskjema (Google Skjema) ---- */
 (function(){
   const fr = document.getElementById('signup'), alt = document.getElementById('form-alt');

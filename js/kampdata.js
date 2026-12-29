@@ -1,10 +1,10 @@
 /* ====================================================================
-   KAMPDATA (neste kamp og form)
+   KAMPDATA (neste kamp)
    Denne filen oppdateres automatisk av roboten på GitHub.
    Ikke rediger den for hånd. Se README.md, del 3.
    ==================================================================== */
 window.KAMPDATA = {
- "updated": "2026-12-11T08:50:00Z",
+ "updated": "2026-12-28T09:00:00Z",
  "matches": [
   {
    "utc": "2026-08-30T15:30:00Z",
@@ -131,9 +131,9 @@ window.KAMPDATA = {
    "md": 13,
    "home": "Hamburg",
    "away": "Schalke 04",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 1,
+   "ag": 3,
+   "fin": true,
    "h": false
   },
   {
@@ -141,9 +141,9 @@ window.KAMPDATA = {
    "md": 14,
    "home": "Schalke 04",
    "away": "M'gladbach",
-   "hg": null,
-   "ag": null,
-   "fin": false,
+   "hg": 2,
+   "ag": 1,
+   "fin": true,
    "h": true
   },
   {
@@ -181,6 +181,46 @@ window.KAMPDATA = {
    "md": 18,
    "home": "Schalke 04",
    "away": "Augsburg",
+   "hg": null,
+   "ag": null,
+   "fin": false,
+   "h": true
+  },
+  {
+   "utc": "2027-01-30T17:30:00Z",
+   "md": 19,
+   "home": "Bayern",
+   "away": "Schalke 04",
+   "hg": null,
+   "ag": null,
+   "fin": false,
+   "h": false
+  },
+  {
+   "utc": "2027-02-06T14:30:00Z",
+   "md": 20,
+   "home": "Schalke 04",
+   "away": "Union Berlin",
+   "hg": null,
+   "ag": null,
+   "fin": false,
+   "h": true
+  },
+  {
+   "utc": "2027-02-12T19:30:00Z",
+   "md": 21,
+   "home": "Elversberg",
+   "away": "Schalke 04",
+   "hg": null,
+   "ag": null,
+   "fin": false,
+   "h": false
+  },
+  {
+   "utc": "2027-02-19T19:30:00Z",
+   "md": 22,
+   "home": "Schalke 04",
+   "away": "Freiburg",
    "hg": null,
    "ag": null,
    "fin": false,

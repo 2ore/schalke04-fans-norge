@@ -1,4 +1,4 @@
-/* Schalke 04 Fans Norge – lite «neste kamp»-felt med nedtelling og form.
+/* Schalke 04 Fans Norge – lite «neste kamp»-felt med nedtelling.
    Leser js/kampdata.js (oppdateres av roboten, se README del 3).
    Du trenger ikke endre noe her. */
 (function () {
@@ -18,16 +18,7 @@
   const M = D.matches.map(m => Object.assign({}, m, { t: new Date(m.utc).getTime() }))
                      .filter(m => !isNaN(m.t)).sort((a, b) => a.t - b.t);
   const opp = m => (m.h ? m.away : m.home);
-  const played = m => m.fin && m.hg != null && m.ag != null;
-  const result = m => { const a = m.h ? m.hg : m.ag, b = m.h ? m.ag : m.hg; return a > b ? 's' : a < b ? 't' : 'u'; };
-  const WORD = { s: 'Seier', u: 'Uavgjort', t: 'Tap' };
-  const pill = m => { const r = result(m), txt = `${WORD[r]} mot ${esc(opp(m))}`;
-    return `<span class="pill ${r}" role="img" aria-label="${txt}" title="${txt}">${r.toUpperCase()}</span>`; };
 
-  function formHtml() {
-    const last = M.filter(played).slice(-5);
-    return last.length ? `<div class="nm-form"><span>Form</span><span class="pills">${last.map(pill).join('')}</span></div>` : '';
-  }
   function tick(n) {
     const d = document.getElementById('k-d'); if (!d) return;
     const diff = Math.max(0, n.t - Date.now());
@@ -49,7 +40,6 @@
       <div class="nm-side">
         ${live ? '<p class="nm-live">Kampen er i gang</p>'
                : '<div class="nm-count" aria-hidden="true"><span><b id="k-d">0</b>d</span><span><b id="k-h">0</b>t</span><span><b id="k-m">0</b>min</span></div>'}
-        ${formHtml()}
       </div>`;
     tick(n);
   }

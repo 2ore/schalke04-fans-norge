@@ -103,6 +103,11 @@ section{padding-block:clamp(4rem,9vw,7rem)}
 .price{max-width:30rem;margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.3)}
 .price span{display:block;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#DCE8F8}
 .price strong{display:block;margin-top:.2rem;font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;text-transform:uppercase;color:var(--lamp)}
+.price .pay{margin:1rem 0 0;color:#DCE8F8}
+.price .pay[hidden]{display:none}
+.price .pay strong{display:inline;margin:0;font-family:var(--body);font-size:1.15rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;text-transform:none;color:#fff}
+.price .pay small{display:block;margin-top:.35rem;font-size:.9rem}
+.copy{margin-left:.7rem;font:inherit;font-size:.88rem;font-weight:700;color:#fff;background:none;border:0;border-bottom:2px solid var(--lamp);padding:.1rem 0;cursor:pointer}
 .formframe iframe{display:block;width:100%;height:var(--fh,1100px);border:0;border-radius:2px;background:#fff}
 .formframe iframe[hidden]{display:none}
 @media (max-width:640px){.formframe iframe{height:calc(var(--fh,1100px) * 1.12)}}
@@ -134,12 +139,6 @@ section{padding-block:clamp(4rem,9vw,7rem)}
 .nm-count{display:flex;gap:.9rem;font-size:.85rem;color:#B5C8E3}
 .nm-count b{margin-right:.2rem;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .nm-live{margin:0;font-weight:700;color:var(--lamp)}
-.nm-form{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:#B5C8E3}
-.pills{display:flex;gap:.3rem}
-.pill{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;font-weight:700;font-size:.78rem;line-height:1}
-.pill.s{background:var(--lamp);color:#06162E}
-.pill.u{background:#4470B0;color:#fff}
-.pill.t{background:#C0392B;color:#fff}
 
 /* ===== Neste treff (lite felt) ===== */
 .treff-card{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.85fr);background:var(--ticket);border:1px solid var(--rule);border-top:3px solid var(--royal)}

@@ -11,7 +11,7 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | `css/style.css` | Farger og utseende |
 | `js/main.js` | Arrangementer, innebygd skjema og animasjon. Du trenger ikke røre den |
 | `js/kamper.js` | Viser det lille «neste kamp»-feltet. Du trenger ikke røre den |
-| `js/kampdata.js` | Kampene som «neste kamp» og formen bygger på. Oppdateres av roboten, ikke rediger selv |
+| `js/kampdata.js` | Kampene som «neste kamp» bygger på. Oppdateres av roboten, ikke rediger selv |
 | `kampdata/` | Roboten som henter kampene (se del 3) |
 | `img/`, `favicon.ico` | Logo, ikoner og delebildet (`og-image.jpg`) |
 
@@ -36,13 +36,14 @@ Nettsiden til Schalke 04 Fans Norge. Siden ligger på Vercel og henter filene fr
 | Nytt arrangement, endre eller fjerne | `js/config.js` | `EVENTS` |
 | E-postadresse | `js/config.js` | `email` |
 | Kontingent | `js/config.js` | `price` |
+| Kontonummer for kontingent | `js/config.js` | `account` |
 | Facebook og Instagram | `js/config.js` | `links` |
 | Overskrift på forsiden | `index.html` | `Glück auf` |
 | Teksten under overskriften | `index.html` | `Fanklubben for` |
 | Teksten under «Bli medlem» | `index.html` | `Du trenger ikke være ekspert` |
 | Lenken til innmeldingsskjemaet | `js/config.js` | `signupForm` |
 | Farger | `css/style.css` | `:root` (øverst) |
-| Neste kamp og form | Roboten, se del 3 | |
+| Neste kamp | Roboten, se del 3 | |
 
 ### Slik lager du et arrangement
 
@@ -108,9 +109,9 @@ Det gamle regnearket med skriptet fra Google Apps Script brukes ikke lenger. Du 
 
 ## 3. Neste kamp
 
-Rett under toppen av siden vises et lite felt med neste kamp, nedtelling til avspark i norsk tid og Schalkes form i de fem siste kampene. Sommer- og vintertid håndteres automatisk. Feltet skjules av seg selv hvis det ikke finnes noen kommende kamp.
+Rett under toppen av siden vises et lite felt med neste kamp, nedtelling til avspark i norsk tid. Sommer- og vintertid håndteres automatisk. Feltet skjules av seg selv hvis det ikke finnes noen kommende kamp.
 
-Kampene ligger i `js/kampdata.js`. Filen inneholder kampprogrammet og resultatene slik de var **11. desember 2026**. Uten roboten blir formen gammel, og «neste kamp» stopper når filen går tom (23. januar 2027). Roboten henter nye data hver tredje time og publiserer siden på nytt når noe har endret seg.
+Kampene ligger i `js/kampdata.js`. Filen inneholder kampprogrammet slik det var **28. desember 2026**, med kamper frem til 19. februar 2027. Uten roboten stopper «neste kamp» når filen går tom, og feltet skjules da av seg selv. Roboten henter nye data hver tredje time og publiserer siden på nytt når noe har endret seg.
 
 Dette gjør du **én gang**:
 
@@ -146,6 +147,6 @@ Siden ligger på **schalke04fans.no**. Når noen deler lenken på Facebook, vise
 
 - **En Google-konto for fanklubben.** Skjemaet og svarene eies av kontoen som har laget dem. Bruker du en felles konto (for eksempel `schalke04fansnorge@gmail.com`), forsvinner ikke medlemslisten om en person slutter i styret.
 - **En ekte e-postadresse for fanklubben.** Adressen `medlem@schalke04fans.no` nederst på siden virker bare hvis du har satt opp e-post for domenet (for eksempel videresending til en Gmail-adresse, som de fleste domeneselgere tilbyr). Har du ikke det ennå, bytter du adressen i `js/config.js`.
-- **Betalingsinformasjon.** Skriv kontonummer eller Vipps-nummer i bekreftelsesmeldingen i Google Skjemaer (se del 2).
+- **Betalingsinformasjon.** Kontonummeret står under «Bli medlem» på siden (`account` i `js/config.js`). Skriv det gjerne også i bekreftelsesmeldingen i Google Skjemaer (se del 2), så medlemmet får det rett etter innmelding.
 
 **Personvern:** Medlemslisten inneholder personopplysninger. Del svarene bare med de i styret som trenger det. Ikke gjør regnearket tilgjengelig for «alle med lenken». Slett opplysninger hvis noen ber om det.

@@ -11,6 +11,9 @@ const CONFIG = {
   // Kontingenten som vises under «Bli medlem»
   price: "200 kr per år",
 
+  // Kontonummeret kontingenten betales til. Skriv "" for å skjule det.
+  account: "3626.07.44733",
+
   // Lenker i bunnen av siden. La stå tomt ("") for å skjule.
   // Eksempel: facebook: "https://www.facebook.com/dinside"
   links: {
